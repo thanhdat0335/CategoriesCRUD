@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+    COORDINATORLAYOUT: Root container của Material Design
+    - Cho phép các view con tương tác với nhau
+    - Hỗ trợ behaviors (VD: FAB ẩn khi scroll)
+-->
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!--
+        RECYCLERVIEW: Hiển thị danh sách categories
+        - Hiệu suất cao (chỉ render items đang hiển thị)
+        - Hỗ trợ scroll, animation
+    -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="8dp" />
+
+    <!--
+        FLOATING ACTION BUTTON: Nút tròn nổi (Material Design)
+        - Dùng để thêm category mới
+        - layout_gravity: Vị trí trong parent
+          * bottom: Dưới cùng
+          * end: Bên phải (right trong LTR, left trong RTL)
+    -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabAdd"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="16dp"
+        android:contentDescription="Add Category"
+        android:src="@android:drawable/ic_input_add" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

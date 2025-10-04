@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    MANIFEST: File cấu hình chính của app
+    - Khai báo components (Activity, Service, ...)
+    - Khai báo permissions
+    - Metadata (icon, tên, version, ...)
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+        PERMISSION: Đọc ảnh từ external storage
+        - Chỉ dùng cho Android 12 trở xuống (API 32-)
+        - maxSdkVersion="32": Hệ thống tự động ignore permission này trên Android 13+
+    -->
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+
+    <!--
+        PERMISSION: Đọc ảnh (granular permission của Android 13+)
+        - Thay thế READ_EXTERNAL_STORAGE
+        - Chỉ cho phép đọc ảnh (không đọc video, audio, documents)
+    -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+
+    <!--
+        APPLICATION: Cấu hình app
+    -->
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Material3.DayNight.NoActionBar">
+
+        <!--
+            ACTIVITY: AddEditCategoryActivity
+            - android:name: Tên class (full path hoặc relative từ package)
+            - android:exported="false": Không cho app khác mở activity này
+            - android:parentActivityName: Activity cha (để nút back hoạt động đúng)
+        -->
+        <activity
+            android:name=".AddEditCategoryActivity"
+            android:exported="false"
+            android:parentActivityName=".MainActivity" />
+
+        <!--
+            ACTIVITY: MainActivity (Launcher activity)
+            - android:exported="true": Cho phép launcher mở activity này
+            - <intent-filter>: Định nghĩa cách mở activity
+        -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+
+            <!--
+                INTENT FILTER: Khai báo activity này là launcher
+                - MAIN: Activity chính
+                - LAUNCHER: Hiển thị icon trong launcher
+            -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+    </application>
+</manifest>

@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    CARDVIEW: Container ngoài cùng, tạo hiệu ứng thẻ
+    - cardCornerRadius: Bo góc 8dp
+    - cardElevation: Bóng đổ 4dp
+-->
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="8dp"
+    app:cardCornerRadius="8dp"
+    app:cardElevation="4dp">
+
+    <!--
+        LINEARLAYOUT: Container bên trong, xếp các view theo hàng ngang
+        orientation="horizontal": Các view con xếp từ trái sang phải
+    -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="12dp">
+
+        <!--
+            IMAGEVIEW: Hiển thị ảnh category
+            - id: Để code tìm view này bằng findViewById
+            - scaleType="centerCrop": Crop ảnh để fit vừa khung (giữ tỷ lệ)
+        -->
+        <ImageView
+            android:id="@+id/imgCategory"
+            android:layout_width="80dp"
+            android:layout_height="80dp"
+            android:scaleType="centerCrop"
+            android:src="@drawable/ic_launcher_background" />  <!-- Ảnh mặc định -->
+
+        <!--
+            LINEARLAYOUT: Chứa text (name và description)
+            - layout_width="0dp" + layout_weight="1": Chiếm toàn bộ không gian còn lại
+            - orientation="vertical": Xếp dọc (name trên, description dưới)
+        -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <!--
+                TEXTVIEW: Hiển thị tên category
+                - textStyle="bold": Chữ đậm
+                - textSize="18sp": Kích thước chữ
+            -->
+            <TextView
+                android:id="@+id/tvName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Category Name"
+                android:textColor="@android:color/black"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <!--
+                TEXTVIEW: Hiển thị mô tả
+                - textColor="darker_gray": Màu xám (nhạt hơn tên)
+            -->
+            <TextView
+                android:id="@+id/tvDescription"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Description"
+                android:textColor="@android:color/darker_gray"
+                android:textSize="14sp" />
+
+        </LinearLayout>
+
+        <!--
+            LINEARLAYOUT: Chứa nút Edit và Delete
+            - orientation="vertical": Xếp dọc (Edit trên, Delete dưới)
+        -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!--
+                IMAGEVIEW: Nút Edit
+                - src: Icon bút chì (system icon)
+                - padding: Tạo vùng click lớn hơn
+            -->
+            <ImageView
+                android:id="@+id/imgEdit"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:padding="8dp"
+                android:src="@android:drawable/ic_menu_edit"
+                android:contentDescription="Edit" />
+
+            <!--
+                IMAGEVIEW: Nút Delete
+                - src: Icon thùng rác (system icon)
+            -->
+            <ImageView
+                android:id="@+id/imgDelete"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:padding="8dp"
+                android:src="@android:drawable/ic_menu_delete"
+                android:contentDescription="Delete" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+</androidx.cardview.widget.CardView>

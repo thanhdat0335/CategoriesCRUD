@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+    LINEARLAYOUT: Root container
+    - orientation="vertical": Các view xếp dọc (từ trên xuống dưới)
+    - padding: Khoảng cách từ các cạnh vào trong
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <!--
+        IMAGEVIEW: Preview ảnh đã chọn
+        - layout_gravity="center": Căn giữa theo chiều ngang
+        - scaleType="centerCrop": Crop ảnh để fit khung vuông
+    -->
+    <ImageView
+        android:id="@+id/imgPreview"
+        android:layout_width="200dp"
+        android:layout_height="200dp"
+        android:layout_gravity="center"
+        android:layout_marginBottom="16dp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/ic_launcher_background" />
+
+    <!--
+        BUTTON: Nút chọn ảnh từ Gallery
+        - layout_width="match_parent": Rộng full
+    -->
+    <Button
+        android:id="@+id/btnSelectImage"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:text="Select Image" />
+
+    <!--
+        TEXTINPUTLAYOUT: Material Design wrapper cho EditText
+        - Cung cấp hint animation (hint bay lên khi focus)
+        - Hỗ trợ error message
+    -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp">
+
+        <!--
+            TEXTINPUTEDITTEXT: EditText của Material Design
+            - Kết hợp với TextInputLayout để có animation đẹp
+        -->
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Category Name" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!--
+        TEXTINPUTLAYOUT: Cho ô nhập mô tả
+    -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp">
+
+        <!--
+            TEXTINPUTEDITTEXT: Ô nhập mô tả
+            - minLines="3": Chiều cao tối thiểu 3 dòng
+        -->
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etDescription"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Description"
+            android:minLines="3" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!--
+        BUTTON: Nút lưu
+        - Sẽ insert (ADD) hoặc update (EDIT) tùy mode
+    -->
+    <Button
+        android:id="@+id/btnSave"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Save" />
+
+</LinearLayout>
